@@ -17,8 +17,8 @@ if [ -n "$TARGET" ]; then
 else
   DUR=$MIN
 fi
-if [ "$DUR" -gt 60 ]; then
-  echo "MELEBIHI 60 DETIK: video jadi $DUR detik. Jangan render, tanyakan ke user." >&2; exit 3
+if [ "$DUR" -gt 120 ]; then
+  echo "MELEBIHI 120 DETIK: video jadi $DUR detik. Jangan render, tanyakan ke user." >&2; exit 3
 fi
 echo "VO_DUR=$VO_DUR"
 echo "DUR=$DUR"
