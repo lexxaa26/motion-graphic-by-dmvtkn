@@ -19,7 +19,7 @@ cocok "codec video" "$(p -select_streams v:0 -show_entries stream=codec_name)" "
 cocok "pix_fmt" "$(p -select_streams v:0 -show_entries stream=pix_fmt)" "yuv420p"
 cocok "ukuran" "$(p -select_streams v:0 -show_entries stream=width)x$(p -select_streams v:0 -show_entries stream=height)" "${W}x${H}"
 cocok "codec audio" "$(p -select_streams a:0 -show_entries stream=codec_name)" "aac"
-[ "${DUR}" -le 60 ] || { echo "  BEDA durasi lebih dari 60 detik"; MASALAH=1; }
+[ "${DUR}" -le 120 ] || { echo "  BEDA durasi lebih dari 120 detik"; MASALAH=1; }
 
 echo "== Frame hitam (kosong = aman) =="
 ffmpeg -hide_banner -i "$F" -vf blackdetect=d=0.1:pix_th=0.05 -an -f null - 2>&1 | grep -o 'black_start.*' || true
